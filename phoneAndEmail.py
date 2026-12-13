@@ -22,6 +22,17 @@ emailRegex = re.compile(r'''(
 
 
 # TODO: Find matches on clipboard
+text = str(pyperclip.paste()) #will get a string value of text on the clipboard.
 
+matches = []
+for groups in phoneRegx.findall(text):
+    phoneNum = '-'.join([groups[1],groups[2],groups[5]])
+    if groups[8] != '':
+        phoneNum += 'x' + groups[8]
+        matches.append(phoneNum)
+for groups in emailRegex.findall(text):
+    matches.append(groups[0])
+
+    
 # TODO: Copy results to the clipboard
 
